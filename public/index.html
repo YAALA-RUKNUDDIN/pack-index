@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162e53">
+  <meta name="description" content="Build a packing checklist, weigh your gear, and check what's left to pack.">
+  <title>Pack Index — Carry-on planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="./" class="brand"><span class="mark" aria-hidden="true"></span> Pack Index</a>
+      <a href="#list">Packing list</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Carry-on<br>planner</h1>
+        <p>Set a bag weight limit, list what you’re taking, and check items off as you pack.</p>
+      </div>
+      <section class="weigh-in" aria-labelledby="weight-title">
+        <h2 id="weight-title">Bag weight</h2>
+        <dl class="metrics">
+          <div><dt>Planned</dt><dd id="planned">0 kg</dd></div>
+          <div><dt>Packed</dt><dd id="packed">0 kg</dd></div>
+          <div><dt>Limit</dt><dd id="limit-display">7 kg</dd></div>
+        </dl>
+        <progress id="gauge" aria-label="Planned weight as a share of bag limit" max="100" value="0"></progress>
+        <p id="headroom"></p>
+      </section>
+    </div>
+    <div class="workspace">
+      <section id="list" aria-labelledby="list-title">
+        <div class="list-head">
+          <div><h2 id="list-title">Packing list</h2><p id="progress-text"></p></div>
+          <label>Show <select id="filter">
+            <option value="all">All items</option>
+            <option value="unpacked">To pack</option>
+            <option value="packed">Packed</option>
+          </select></label>
+        </div>
+        <div id="items"></div>
+        <p id="empty" class="empty">Add an item to start your packing list.</p>
+        <div class="list-foot">
+          <button type="button" id="sample">Load example list</button>
+          <button type="button" id="unpack" hidden>Clear packed checks</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="ticket" aria-labelledby="item-title">
+          <h2 id="item-title">Add an item</h2>
+          <form id="item-form">
+            <label for="name">Item name</label>
+            <input id="name" name="name" maxlength="70" required placeholder="e.g. Camera">
+            <label for="category">Category</label>
+            <select id="category" name="category"><option>Clothing</option><option>Electronics</option><option>Toiletries</option><option>Other</option></select>
+            <div class="pair">
+              <label for="quantity">Quantity <input id="quantity" name="quantity" type="number" min="1" max="99" value="1" required></label>
+              <label for="grams">Grams each <input id="grams" name="grams" type="number" min="0" max="40000" placeholder="250" required></label>
+            </div>
+            <button type="submit" id="save" class="primary">Add item</button>
+            <button type="button" id="cancel" hidden>Cancel edit</button>
+          </form>
+        </section>
+        <section class="bag-settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Bag settings</h2>
+          <form id="bag-form">
+            <div class="pair">
+              <label for="bag">Empty bag (kg) <input id="bag" name="bag" type="number" min="0" max="40" step=".001" required></label>
+              <label for="limit">Limit (kg) <input id="limit" name="limit" type="number" min=".001" max="60" step=".001" required></label>
+            </div>
+            <button type="submit">Save weight settings</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
